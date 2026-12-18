@@ -485,7 +485,11 @@ func tlsinfo(c net.Conn) {
 	if cn == "" {
 		cn = "<no CN>"
 	}
-	warnf("TLS to TLS host %s with %s:%s\n", cn, ver, cname)
+	if verbose {
+		warnf("TLS to TLS CN %s with %s:%s:%s\n", cn, ver, cs.CurveID, cname)
+	} else {
+		warnf("TLS to TLS CN %s with %s:%s\n", cn, ver, cname)
+	}
 	// Only report DNS names that are different from the CN, ie
 	// report additional names. We don't check that the CN is
 	// included in DNSNames or anything; we're reporting

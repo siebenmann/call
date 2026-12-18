@@ -124,7 +124,9 @@ func fromto(src io.Reader, dst io.Writer, imsg, omsg string) {
 		}
 		// if n is 0 this does nothing.
 		_, werr = dst.Write(buf[0:n])
-		if werr != nil {
+		// We might be writing to a network connection that's
+		// been closed on us, for example with -Rl.
+		if werr != nil && !errors.Is(werr, net.ErrClosed) {
 			warnln(omsg, "write error:", werr)
 		}
 	}
